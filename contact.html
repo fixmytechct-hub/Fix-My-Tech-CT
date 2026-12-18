@@ -114,6 +114,7 @@
       </div>
       <div>
         <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+          <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true"><label>Leave this empty<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
           <div class="form-row">
             <div class="form-group">
               <label data-es="Nombre">First Name</label>
@@ -239,6 +240,7 @@ async function handleSubmit(e){
 
   const form = document.getElementById('contactForm');
   const formData = new FormData(form);
+  if (formData.get('company_website')) { btn.textContent = es ? '¡Mensaje enviado! Te llamaremos pronto.' : 'Message Sent! We will call you soon.'; return; }
 
   const templateParams = {
     first_name: formData.get('first_name'),
@@ -287,5 +289,6 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
 });
 </script>
 <script src="lang.js"></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="sms:"]');if(!a||!window.gtag)return;gtag("event",a.getAttribute("href").indexOf("tel:")===0?"click_call":"click_text",{page_path:location.pathname});});</script>
 </body>
 </html>
