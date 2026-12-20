@@ -44,7 +44,7 @@
 <meta name="twitter:title" content="Computer Repair in Eastchester, NY | Fix My Tech CT">
 <meta name="twitter:description" content="Local computer, phone, WiFi, printer and data recovery help in Eastchester, NY. Flat-rate prices quoted first, on-site or remote. Call or text (203) 816-0678.">
 <meta name="twitter:image" content="https://fixmytechct.com/dan.jpg">
-</head>
+<link rel="alternate" hreflang="en" href="https://fixmytechct.com/eastchester.html"><link rel="alternate" hreflang="es" href="https://fixmytechct.com/es/eastchester.html"><link rel="alternate" hreflang="x-default" href="https://fixmytechct.com/eastchester.html"></head>
 <body>
 <nav>
   <a href="index.html" class="nav-logo">Fix My <span>Tech</span> CT</a>
@@ -54,6 +54,7 @@
     <li><a href="about.html" data-es="Acerca de">About</a></li>
     <li><a href="contact.html" data-es="Contacto">Contact</a></li>
     <li><a href="faq/" data-es="Preguntas">FAQ</a></li>
+    <li><a href="blog/" data-es="Blog">Blog</a></li>
     <li><a href="tel:+12038160678" class="nav-cta" data-es="📞 Llama Ahora">📞 Call Now</a></li>
   </ul>
   <div class="lang-toggle" role="group" aria-label="Language / Idioma">
@@ -103,6 +104,14 @@
   </div>
 </section>
 
+<section class="section-alt">
+  <div class="section-inner">
+    <p class="section-label" data-es="Consejos Útiles">Helpful Tips</p>
+    <h2 class="section-title" data-es="Soluciones Rápidas de Dan">Quick Fixes From Dan</h2>
+    <ul class="tips-list"><li><a href="blog/fake-virus-popup.html" data-es="¿Ventana falsa de virus? Qué hacer ahora">Fake virus pop-up? What to do right now</a></li><li><a href="blog/phone-storage-full.html" data-es="¿Teléfono sin espacio? Libera espacio rápido">Phone storage full? Free up space fast</a></li><li><a href="blog/printer-offline-wifi.html" data-es="¿Impresora sin conexión? Solución en 5 pasos">Printer offline on Wi-Fi? Fix it in 5 steps</a></li></ul>
+    <p class="section-sub" style="margin-top:18px"><a href="blog/" style="color:var(--cyan);font-weight:600" data-es="Ver todos los consejos →">See all tips →</a></p>
+  </div>
+</section>
 <section class="contact-bg" style="text-align:center">
   <div class="section-inner" style="margin-bottom:0">
     <h2 class="section-title" data-es="¿Necesitas Ayuda Técnica en Eastchester?">Need Tech Help in Eastchester?</h2>
@@ -186,5 +195,5 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
 </script>
 <script src="lang.js"></script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="sms:"]');if(!a||!window.gtag)return;gtag("event",a.getAttribute("href").indexOf("tel:")===0?"click_call":"click_text",{page_path:location.pathname});});</script>
-</body>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-toggle button[data-lang=es]");if(b){e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("fixmytech_lang","es")}catch(x){}location.href='es/eastchester.html';}},true);</script></body>
 </html>

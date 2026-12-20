@@ -222,3 +222,5 @@ section{padding:80px 5%}
 .lang-toggle button:hover{color:var(--cyan)}
 .lang-toggle button[aria-pressed="true"]{background:var(--cyan);color:var(--navy)}
 @media(max-width:900px){.lang-toggle{margin-left:auto;margin-right:14px}}
+
+.tips-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}.tips-list a{display:block;padding:14px 18px;border:1px solid rgba(0,180,216,.35);border-radius:10px;text-decoration:none;color:var(--cyan);font-weight:600}.tips-list a:hover{border-color:var(--cyan)}
