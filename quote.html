@@ -58,9 +58,6 @@
   <div class="section-inner" style="max-width:720px">
     <form class="contact-form" id="quoteForm" onsubmit="sendQuote(event)" enctype="multipart/form-data">
       <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-      <input type="hidden" name="_subject" value="New quote request from fixmytechct.com">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
       <div class="form-row">
         <div class="form-group"><label data-es="Nombre">First Name</label><input type="text" name="First name" required></div>
         <div class="form-group"><label data-es="Apellido">Last Name</label><input type="text" name="Last name" required></div>
@@ -181,9 +178,9 @@ async function sendQuote(e){
   if(total>5*1024*1024){note.textContent=es?'Las fotos pesan más de 5 MB en total. Envía menos o más pequeñas.':'Photos are over 5 MB total. Please send fewer or smaller ones.';return;}
   btn.disabled=true; btn.textContent=es?'Enviando...':'Sending...';
   try{
-    var r=await fetch('https://formsubmit.co/ajax/fixmytechct@gmail.com',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+    var r=await fetch('https://forms.fixmytechct.com/quote',{method:'POST',body:new FormData(form)});
     var j=await r.json();
-    if(!r.ok||String(j.success)==='false') throw new Error(j.message||'fail');
+    if(!r.ok||!j.ok) throw new Error('fail');
     if(window.gtag) gtag('event','generate_lead',{method:'quote_form'});
     btn.textContent=es?'¡Enviado! Te respondo pronto con un precio.':'Sent! I will reply soon with a price.';
     btn.style.background='#22c55e'; form.reset();
