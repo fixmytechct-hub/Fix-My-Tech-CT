@@ -179,6 +179,7 @@ section{padding:80px 5%}
 .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:var(--navy);border-top:1px solid rgba(0,180,216,0.3);padding:10px 5%;gap:10px}
 .mobile-bar a{flex:1;text-align:center;padding:13px 10px;border-radius:8px;font-weight:800;font-size:15px;text-decoration:none}
 .mobile-bar .mb-call{background:var(--cyan);color:var(--navy)}
+.mobile-bar .mb-book{background:#fff;color:var(--navy)}
 .mobile-bar .mb-text{border:2px solid var(--cyan);color:var(--cyan)}
 
 /* RESPONSIVE */
