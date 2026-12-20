@@ -136,6 +136,10 @@
             <label data-es="Número de Teléfono">Phone Number</label>
             <input type="tel" name="phone" placeholder="(203) 555-0000" required>
           </div>
+        <div class="form-group">
+          <label data-es="Correo electrónico (opcional)">Email (optional)</label>
+          <input type="email" name="email" placeholder="you@example.com" data-es-placeholder="tu@correo.com">
+        </div>
           <div class="form-group">
             <label data-es="¿En qué podemos ayudarte?">What do you need help with?</label>
             <select name="service" required>
@@ -264,7 +268,7 @@ async function handleSubmit(e){
   try {
     const fd = new FormData();
     fd.append('First name', templateParams.first_name); fd.append('Last name', templateParams.last_name);
-    fd.append('Phone', templateParams.phone); fd.append('Service', templateParams.service); fd.append('Message', templateParams.message);
+    fd.append('Phone', templateParams.phone); fd.append('email', formData.get('email') || ''); fd.append('Service', templateParams.service); fd.append('Message', templateParams.message);
     fd.append('_honey', '');
     const resp = await fetch('https://forms.fixmytechct.com/contact', {method:'POST', body: fd});
     const out = await resp.json();

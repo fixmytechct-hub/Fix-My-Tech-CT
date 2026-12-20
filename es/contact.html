@@ -136,6 +136,10 @@
 <input name="phone" placeholder="(203) 555-0000" required="" type="tel"/>
 </div>
 <div class="form-group">
+<label data-en="Email (optional)" data-en-captured="1" data-es="Correo electrónico (opcional)">Correo electrónico (opcional)</label>
+<input data-en-placeholder="you@example.com" data-es-placeholder="tu@correo.com" name="email" placeholder="tu@correo.com" type="email"/>
+</div>
+<div class="form-group">
 <label data-en="What do you need help with?" data-en-captured="1" data-es="¿En qué podemos ayudarte?">¿En qué podemos ayudarte?</label>
 <select name="service" required="">
 <option data-en="Select a service..." data-en-captured="1" data-es="Selecciona un servicio..." value="">Selecciona un servicio...</option>
@@ -263,7 +267,7 @@ async function handleSubmit(e){
   try {
     const fd = new FormData();
     fd.append('First name', templateParams.first_name); fd.append('Last name', templateParams.last_name);
-    fd.append('Phone', templateParams.phone); fd.append('Service', templateParams.service); fd.append('Message', templateParams.message);
+    fd.append('Phone', templateParams.phone); fd.append('email', formData.get('email') || ''); fd.append('Service', templateParams.service); fd.append('Message', templateParams.message);
     fd.append('_honey', '');
     const resp = await fetch('https://forms.fixmytechct.com/contact', {method:'POST', body: fd});
     const out = await resp.json();

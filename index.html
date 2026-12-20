@@ -363,6 +363,7 @@ section{padding:80px 5%}
       <div class="hero-cta-group">
         <a href="tel:+12038160678" class="btn-primary" data-es="📞 Llamar (203) 816-0678">📞 Call (203) 816-0678</a>
         <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2awl7DxHE0xlKDlsSKH34A6M3OeK4uAQOlyGOXtYXoNV68S9ZPe_Rr5nF2iw5AG0HbjDhj2bCs" target="_blank" rel="noopener" class="btn-outline" data-es="📅 Reservar en línea">📅 Book Online</a>
+        <a href="#contact" class="btn-outline" data-es="✉️ Enviar un Mensaje">✉️ Send a Message</a>
         <a href="#services" class="btn-outline" data-es="Ver Servicios">See Services</a>
       </div>
       <div class="hero-badges">
@@ -883,6 +884,10 @@ section{padding:80px 5%}
           <input type="tel" name="phone" placeholder="(203) 555-0000" required>
         </div>
         <div class="form-group">
+          <label data-es="Correo electrónico (opcional)">Email (optional)</label>
+          <input type="email" name="email" placeholder="you@example.com" data-es-placeholder="tu@correo.com">
+        </div>
+        <div class="form-group">
           <label data-es="¿En qué podemos ayudarte?">What do you need help with?</label>
           <select name="service" required>
             <option value="" data-es="Selecciona un servicio...">Select a service...</option>
@@ -1000,7 +1005,7 @@ async function handleSubmit(e){
   try {
     const fd = new FormData();
     fd.append('First name', templateParams.first_name); fd.append('Last name', templateParams.last_name);
-    fd.append('Phone', templateParams.phone); fd.append('Service', templateParams.service); fd.append('Message', templateParams.message);
+    fd.append('Phone', templateParams.phone); fd.append('email', formData.get('email') || ''); fd.append('Service', templateParams.service); fd.append('Message', templateParams.message);
     fd.append('_honey', '');
     const resp = await fetch('https://forms.fixmytechct.com/contact', {method:'POST', body: fd});
     const out = await resp.json();
