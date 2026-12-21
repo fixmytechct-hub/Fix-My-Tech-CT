@@ -1023,12 +1023,6 @@ function toggleMenu(){
   }
 }
 
-// Track call and text taps for ad reporting
-document.addEventListener('click', function(e){
-  const a = e.target.closest('a[href^="tel:"], a[href^="sms:"]');
-  if(!a || !window.gtag) return;
-  gtag('event', a.href.startsWith('tel:') ? 'click_to_call' : 'click_to_text', {link_url: a.href});
-});
 
 // Close mobile menu when clicking a link
 document.querySelectorAll('.nav-links a').forEach(link => {

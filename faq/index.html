@@ -243,5 +243,6 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
 });
 </script>
 <script src="../lang.js"></script>
-<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-toggle button[data-lang=es]");if(b){e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("fixmytech_lang","es")}catch(x){}location.href='../es/faq/';}},true);</script></body>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-toggle button[data-lang=es]");if(b){e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("fixmytech_lang","es")}catch(x){}location.href='../es/faq/';}},true);</script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="sms:"]');if(!a||!window.gtag)return;gtag("event",a.getAttribute("href").indexOf("tel:")===0?"click_call":"click_text",{page_path:location.pathname});});</script>
+</body>
 </html>

@@ -142,5 +142,6 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
 });
 </script>
 <script src="../lang.js"></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="sms:"]');if(!a||!window.gtag)return;gtag("event",a.getAttribute("href").indexOf("tel:")===0?"click_call":"click_text",{page_path:location.pathname});});</script>
 </body>
 </html>
