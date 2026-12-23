@@ -116,7 +116,7 @@
 <meta name="twitter:title" content="Small Business IT Support in Stamford, CT | Fix My Tech CT">
 <meta name="twitter:description" content="Small business IT support in Stamford, Greenwich and Fairfield County: Microsoft 365, office networks, workstations and monthly support plans. (203) 816-0678">
 <meta name="twitter:image" content="https://fixmytechct.com/dan.jpg">
-</head>
+<link rel="alternate" hreflang="en" href="https://fixmytechct.com/it-support.html"><link rel="alternate" hreflang="es" href="https://fixmytechct.com/es/it-support.html"><link rel="alternate" hreflang="x-default" href="https://fixmytechct.com/it-support.html"></head>
 <body>
 <nav>
   <a href="index.html" class="nav-logo">Fix My <span>Tech</span> CT</a>
@@ -298,5 +298,5 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
 </script>
 <script src="lang.js"></script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="sms:"]');if(!a||!window.gtag)return;gtag("event",a.getAttribute("href").indexOf("tel:")===0?"click_call":"click_text",{page_path:location.pathname});});</script>
-</body>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lang-toggle button[data-lang=es]");if(b){e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem("fixmytech_lang","es")}catch(x){}location.href='es/it-support.html';}},true);</script></body>
 </html>
